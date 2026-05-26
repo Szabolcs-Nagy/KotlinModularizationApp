@@ -13,6 +13,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Button
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
+import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -23,6 +24,27 @@ import androidx.compose.ui.unit.sp
 import com.example.common.navigation.ModuleNavigator
 import com.example.common.ui.theme.KotlinModularizationAppTheme
 
+@Immutable
+data class MainUiModel(
+    val title: String,
+    val subtitle: String,
+    val selectionPrompt: String,
+    val homeLabel: String,
+    val dashboardLabel: String,
+    val settingsLabel: String,
+    val profileLabel: String
+)
+
+private val defaultMainUiModel = MainUiModel(
+    title = "Modular App",
+    subtitle = "Multi-Module Architecture",
+    selectionPrompt = "Select a Module to Navigate:",
+    homeLabel = "Go to Home Module",
+    dashboardLabel = "Go to Dashboard Module",
+    settingsLabel = "Go to Settings Module",
+    profileLabel = "Go to Profile Module"
+)
+
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -31,6 +53,7 @@ class MainActivity : ComponentActivity() {
             KotlinModularizationAppTheme {
                 Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
                     MainScreen(
+                        uiModel = defaultMainUiModel,
                         modifier = Modifier.padding(innerPadding),
                         onNavigateToHome = {
                             ModuleNavigator.navigateToHome(this@MainActivity)
@@ -53,6 +76,7 @@ class MainActivity : ComponentActivity() {
 
 @Composable
 fun MainScreen(
+    uiModel: MainUiModel,
     modifier: Modifier = Modifier,
     onNavigateToHome: () -> Unit = {},
     onNavigateToDashboard: () -> Unit = {},
@@ -70,18 +94,18 @@ fun MainScreen(
             modifier = Modifier.padding(16.dp)
         ) {
             Text(
-                text = "Modular App",
+                text = uiModel.title,
                 fontSize = 32.sp,
                 fontWeight = FontWeight.Bold
             )
             Spacer(modifier = Modifier.height(12.dp))
             Text(
-                text = "Multi-Module Architecture",
+                text = uiModel.subtitle,
                 fontSize = 16.sp
             )
             Spacer(modifier = Modifier.height(40.dp))
             Text(
-                text = "Select a Module to Navigate:",
+                text = uiModel.selectionPrompt,
                 fontSize = 18.sp,
                 fontWeight = FontWeight.SemiBold
             )
@@ -90,25 +114,25 @@ fun MainScreen(
                 onClick = onNavigateToHome,
                 modifier = Modifier.padding(vertical = 8.dp)
             ) {
-                Text("Go to Home Module")
+                Text(uiModel.homeLabel)
             }
             Button(
                 onClick = onNavigateToDashboard,
                 modifier = Modifier.padding(vertical = 8.dp)
             ) {
-                Text("Go to Dashboard Module")
+                Text(uiModel.dashboardLabel)
             }
             Button(
                 onClick = onNavigateToSettings,
                 modifier = Modifier.padding(vertical = 8.dp)
             ) {
-                Text("Go to Settings Module")
+                Text(uiModel.settingsLabel)
             }
             Button(
                 onClick = onNavigateToProfile,
                 modifier = Modifier.padding(vertical = 8.dp)
             ) {
-                Text("Go to Profile Module")
+                Text(uiModel.profileLabel)
             }
         }
     }
@@ -118,6 +142,6 @@ fun MainScreen(
 @Composable
 fun MainScreenPreview() {
     KotlinModularizationAppTheme {
-        MainScreen()
+        MainScreen(uiModel = defaultMainUiModel)
     }
 }

@@ -14,6 +14,7 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.Immutable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
@@ -23,6 +24,23 @@ import androidx.compose.ui.unit.sp
 import com.example.common.navigation.ModuleNavigator
 import com.example.common.ui.theme.KotlinModularizationAppTheme
 
+@Immutable
+data class ProfileUiModel(
+    val title: String,
+    val description: String,
+    val homeLabel: String,
+    val dashboardLabel: String,
+    val settingsLabel: String
+)
+
+private val defaultProfileUiModel = ProfileUiModel(
+    title = "Profile Module",
+    description = "View and edit your profile information!",
+    homeLabel = "Go to Home",
+    dashboardLabel = "Go to Dashboard",
+    settingsLabel = "Go to Settings"
+)
+
 class ProfileActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -31,6 +49,7 @@ class ProfileActivity : ComponentActivity() {
             KotlinModularizationAppTheme {
                 Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
                     ProfileScreen(
+                        uiModel = defaultProfileUiModel,
                         modifier = Modifier.padding(innerPadding),
                         onNavigateToHome = {
                             ModuleNavigator.navigateToHome(this@ProfileActivity)
@@ -50,6 +69,7 @@ class ProfileActivity : ComponentActivity() {
 
 @Composable
 fun ProfileScreen(
+    uiModel: ProfileUiModel,
     modifier: Modifier = Modifier,
     onNavigateToHome: () -> Unit = {},
     onNavigateToDashboard: () -> Unit = {},
@@ -63,23 +83,23 @@ fun ProfileScreen(
     ) {
         Column(horizontalAlignment = Alignment.CenterHorizontally) {
             Text(
-                text = "Profile Module",
+                text = uiModel.title,
                 fontSize = 28.sp,
                 fontWeight = FontWeight.Bold
             )
             Spacer(modifier = Modifier.height(24.dp))
-            Text("View and edit your profile information!")
+            Text(uiModel.description)
             Spacer(modifier = Modifier.height(32.dp))
             Button(onClick = onNavigateToHome) {
-                Text("Go to Home")
+                Text(uiModel.homeLabel)
             }
             Spacer(modifier = Modifier.height(12.dp))
             Button(onClick = onNavigateToDashboard) {
-                Text("Go to Dashboard")
+                Text(uiModel.dashboardLabel)
             }
             Spacer(modifier = Modifier.height(12.dp))
             Button(onClick = onNavigateToSettings) {
-                Text("Go to Settings")
+                Text(uiModel.settingsLabel)
             }
         }
     }
@@ -89,7 +109,7 @@ fun ProfileScreen(
 @Composable
 fun ProfileScreenPreview() {
     KotlinModularizationAppTheme {
-        ProfileScreen()
+        ProfileScreen(uiModel = defaultProfileUiModel)
     }
 }
 

@@ -14,6 +14,7 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.Immutable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
@@ -23,6 +24,23 @@ import androidx.compose.ui.unit.sp
 import com.example.common.navigation.ModuleNavigator
 import com.example.common.ui.theme.KotlinModularizationAppTheme
 
+@Immutable
+data class HomeUiModel(
+    val title: String,
+    val description: String,
+    val dashboardLabel: String,
+    val settingsLabel: String,
+    val profileLabel: String
+)
+
+private val defaultHomeUiModel = HomeUiModel(
+    title = "Home Module",
+    description = "Welcome to the Home Feature!",
+    dashboardLabel = "Go to Dashboard",
+    settingsLabel = "Go to Settings",
+    profileLabel = "Go to Profile"
+)
+
 class HomeActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -31,6 +49,7 @@ class HomeActivity : ComponentActivity() {
             KotlinModularizationAppTheme {
                 Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
                     HomeScreen(
+                        uiModel = defaultHomeUiModel,
                         modifier = Modifier.padding(innerPadding),
                         onNavigateToDashboard = {
                             ModuleNavigator.navigateToDashboard(this@HomeActivity)
@@ -50,6 +69,7 @@ class HomeActivity : ComponentActivity() {
 
 @Composable
 fun HomeScreen(
+    uiModel: HomeUiModel,
     modifier: Modifier = Modifier,
     onNavigateToDashboard: () -> Unit = {},
     onNavigateToSettings: () -> Unit = {},
@@ -63,23 +83,23 @@ fun HomeScreen(
     ) {
         Column(horizontalAlignment = Alignment.CenterHorizontally) {
             Text(
-                text = "Home Module",
+                text = uiModel.title,
                 fontSize = 28.sp,
                 fontWeight = FontWeight.Bold
             )
             Spacer(modifier = Modifier.height(24.dp))
-            Text("Welcome to the Home Feature!")
+            Text(uiModel.description)
             Spacer(modifier = Modifier.height(32.dp))
             Button(onClick = onNavigateToDashboard) {
-                Text("Go to Dashboard")
+                Text(uiModel.dashboardLabel)
             }
             Spacer(modifier = Modifier.height(12.dp))
             Button(onClick = onNavigateToSettings) {
-                Text("Go to Settings")
+                Text(uiModel.settingsLabel)
             }
             Spacer(modifier = Modifier.height(12.dp))
             Button(onClick = onNavigateToProfile) {
-                Text("Go to Profile")
+                Text(uiModel.profileLabel)
             }
         }
     }
@@ -89,7 +109,7 @@ fun HomeScreen(
 @Composable
 fun HomeScreenPreview() {
     KotlinModularizationAppTheme {
-        HomeScreen()
+        HomeScreen(uiModel = defaultHomeUiModel)
     }
 }
 
