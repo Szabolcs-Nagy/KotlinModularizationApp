@@ -83,6 +83,12 @@ ModuleNavigator.navigateToProfile(context)
 - Clear separation of concerns
 - Easier debugging
 
+### Modular Advantage (Stable UI Contracts)
+- Each feature screen accepts a module-local `@Immutable` UI model
+- UI models contain only primitive/basic types to keep contracts lean
+- Compose can infer these models as stable, reducing unnecessary recompositions
+- Features keep strict boundaries by sharing only navigation APIs from `:common`
+
 ### Performance
 - Faster incremental builds
 - Parallel compilation

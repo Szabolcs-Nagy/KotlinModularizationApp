@@ -14,6 +14,7 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.Immutable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
@@ -23,6 +24,23 @@ import androidx.compose.ui.unit.sp
 import com.example.common.navigation.ModuleNavigator
 import com.example.common.ui.theme.KotlinModularizationAppTheme
 
+@Immutable
+data class DashboardUiModel(
+    val title: String,
+    val description: String,
+    val homeLabel: String,
+    val settingsLabel: String,
+    val profileLabel: String
+)
+
+private val defaultDashboardUiModel = DashboardUiModel(
+    title = "Dashboard Module",
+    description = "This is your Analytics Dashboard!",
+    homeLabel = "Back to Home",
+    settingsLabel = "Go to Settings",
+    profileLabel = "Go to Profile"
+)
+
 class DashboardActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -31,6 +49,7 @@ class DashboardActivity : ComponentActivity() {
             KotlinModularizationAppTheme {
                 Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
                     DashboardScreen(
+                        uiModel = defaultDashboardUiModel,
                         modifier = Modifier.padding(innerPadding),
                         onNavigateToHome = {
                             ModuleNavigator.navigateToHome(this@DashboardActivity)
@@ -50,6 +69,7 @@ class DashboardActivity : ComponentActivity() {
 
 @Composable
 fun DashboardScreen(
+    uiModel: DashboardUiModel,
     modifier: Modifier = Modifier,
     onNavigateToHome: () -> Unit = {},
     onNavigateToSettings: () -> Unit = {},
@@ -63,23 +83,23 @@ fun DashboardScreen(
     ) {
         Column(horizontalAlignment = Alignment.CenterHorizontally) {
             Text(
-                text = "Dashboard Module",
+                text = uiModel.title,
                 fontSize = 28.sp,
                 fontWeight = FontWeight.Bold
             )
             Spacer(modifier = Modifier.height(24.dp))
-            Text("This is your Analytics Dashboard!")
+            Text(uiModel.description)
             Spacer(modifier = Modifier.height(32.dp))
             Button(onClick = onNavigateToHome) {
-                Text("Back to Home")
+                Text(uiModel.homeLabel)
             }
             Spacer(modifier = Modifier.height(12.dp))
             Button(onClick = onNavigateToSettings) {
-                Text("Go to Settings")
+                Text(uiModel.settingsLabel)
             }
             Spacer(modifier = Modifier.height(12.dp))
             Button(onClick = onNavigateToProfile) {
-                Text("Go to Profile")
+                Text(uiModel.profileLabel)
             }
         }
     }
@@ -89,7 +109,7 @@ fun DashboardScreen(
 @Composable
 fun DashboardScreenPreview() {
     KotlinModularizationAppTheme {
-        DashboardScreen()
+        DashboardScreen(uiModel = defaultDashboardUiModel)
     }
 }
 
